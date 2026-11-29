@@ -153,7 +153,7 @@ The **span** of a set of vectors is the collection of every possible linear comb
 For two vectors,
 
 $$
-\operatorname{Span}\{\mathbf{u},\mathbf{v}\}
+\text{Span}\{\mathbf{u},\mathbf{v}\}
 =\{c_1\mathbf{u}+c_2\mathbf{v}:c_1,c_2\in\mathbb{R}\}
 $$
 
@@ -170,7 +170,7 @@ The zero vector always belongs to the span.
 
 ## 8. How to check whether a vector belongs to a span
 
-Suppose you are given $\operatorname{Span}\{\mathbf{a}_1,\mathbf{a}_2\}$ and asked whether $\mathbf{b}$ belongs to this span.
+Suppose you are given $\text{Span}\{\mathbf{a}_1,\mathbf{a}_2\}$ and asked whether $\mathbf{b}$ belongs to this span.
 
 Set up
 
@@ -214,7 +214,7 @@ This is a practical use of linear combinations.
 | Scalar multiplication | $c\mathbf{u}$ |
 | Vector subtraction | $\mathbf{u}-\mathbf{v}$ |
 | Linear combination | $c_1\mathbf{v}_1+\cdots+c_p\mathbf{v}_p$ |
-| Span | $\operatorname{Span}\{\mathbf{v}_1,\ldots,\mathbf{v}_p\}$ |
+| Span | $\text{Span}\{\mathbf{v}_1,\ldots,\mathbf{v}_p\}$ |
 | Vector equation | $x_1\mathbf{a}_1+\cdots+x_n\mathbf{a}_n=\mathbf{b}$ |
 
 ## Revision checklist
