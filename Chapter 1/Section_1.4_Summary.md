@@ -1,10 +1,8 @@
 # Section 1.4 — The Matrix Equation $A\mathbf{x}=\mathbf{b}$
 
-Based on *Linear Algebra and Its Applications, 5th Edition*, Section 1.4.
+*Linear Algebra and Its Applications, 5th Edition*
 
-The central idea of this section is:
-
-**The equation $A\mathbf{x}=\mathbf{b}$ has a solution if and only if $\mathbf{b}$ is a linear combination of the columns of $A$.**
+The main idea of this section is that the matrix equation $A\mathbf{x}=\mathbf{b}$ asks whether the vector $\mathbf{b}$ can be made by taking a linear combination of the columns of $A$.
 
 ## 1. The matrix equation
 
@@ -15,28 +13,28 @@ A =
 \begin{bmatrix}
 1 & 2 \\
 3 & 4
-\end{bmatrix},
+\end{bmatrix}
 \qquad
 \mathbf{x} =
 \begin{bmatrix}
 x_1 \\
 x_2
-\end{bmatrix},
+\end{bmatrix}
 \qquad
 \mathbf{b} =
 \begin{bmatrix}
 5 \\
 11
-\end{bmatrix}.
+\end{bmatrix}
 $$
 
-The matrix equation is
+Then
 
 $$
-A\mathbf{x}=\mathbf{b}.
+A\mathbf{x}=\mathbf{b}
 $$
 
-Expanding the multiplication gives
+means
 
 $$
 \begin{bmatrix}
@@ -51,99 +49,37 @@ x_2
 \begin{bmatrix}
 5 \\
 11
-\end{bmatrix}.
+\end{bmatrix}
 $$
 
 This is equivalent to the system
 
 $$
 \begin{aligned}
-x_1+2x_2 &= 5, \\
-3x_1+4x_2 &= 11.
+x_1+2x_2 &= 5 \\
+3x_1+4x_2 &= 11
 \end{aligned}
 $$
 
-Therefore, a matrix equation is another way to represent a system of linear equations.
+So a matrix equation is another way to write a system of linear equations.
 
-## 2. When does a solution exist?
+## 2. Matrix-vector multiplication
 
-The equation
+Let $A$ be an $m \times n$ matrix, and let $\mathbf{x}$ be a vector in $\mathbb{R}^n$. The product $A\mathbf{x}$ is a vector in $\mathbb{R}^m$.
 
-$$
-A\mathbf{x}=\mathbf{b}
-$$
-
-has a solution if and only if $\mathbf{b}$ is a linear combination of the columns of $A$.
-
-If the columns of $A$ are $\mathbf{a}_1,\mathbf{a}_2,\ldots,\mathbf{a}_n$, this means
-
-$$
-\mathbf{b}
-=
-x_1\mathbf{a}_1+x_2\mathbf{a}_2+\cdots+x_n\mathbf{a}_n.
-$$
-
-Equivalently,
-
-$$
-\mathbf{b}\in\text{Span}\{\mathbf{a}_1,\ldots,\mathbf{a}_n\}.
-$$
-
-To check whether a solution exists, row reduce the augmented matrix
-
-$$
-[A \mid \mathbf{b}].
-$$
-
-If row reduction produces a contradictory row such as
-
-$$
-\begin{bmatrix}
-0 & 0 & \cdots & 0 & \mid & c
-\end{bmatrix},
-\qquad c\ne 0,
-$$
-
-then the equation has no solution.
-
-## 3. Theorem 4 — When the columns span $\mathbb{R}^m$
-
-Let $A$ be an $m\times n$ matrix. The following four statements are logically equivalent. For a particular matrix $A$, they are either all true or all false.
-
-1. For each $\mathbf{b}\in\mathbb{R}^m$, the equation $A\mathbf{x}=\mathbf{b}$ has a solution.
-2. Each $\mathbf{b}\in\mathbb{R}^m$ is a linear combination of the columns of $A$.
-3. The columns of $A$ span $\mathbb{R}^m$.
-4. $A$ has a pivot position in every row.
-
-**Central rule:**
-
-$$
-\text{A has a pivot in every row}
-\iff
-\text{The columns of A span }\mathbb{R}^m.
-$$
-
-Important: Theorem 4 is about the **coefficient matrix $A$**, not the augmented matrix $[A\mid\mathbf{b}]$.
-
-A pivot in every row of $A$ guarantees that $A\mathbf{x}=\mathbf{b}$ has a solution for every possible $\mathbf{b}\in\mathbb{R}^m$. It does not require a pivot in every column.
-
-## 4. Computing $A\mathbf{x}$
-
-There are two useful ways to calculate the product of a matrix and a vector.
-
-### Method 1: Column-vector rule
-
-If the columns of $A$ are $\mathbf{a}_1,\ldots,\mathbf{a}_n$, then
+If the columns of $A$ are $\mathbf{a}_1,\mathbf{a}_2,\ldots,\mathbf{a}_n$, then
 
 $$
 A\mathbf{x}
 =
-x_1\mathbf{a}_1+x_2\mathbf{a}_2+\cdots+x_n\mathbf{a}_n.
+x_1\mathbf{a}_1+x_2\mathbf{a}_2+\cdots+x_n\mathbf{a}_n
 $$
 
-Multiply each column by its corresponding entry in $\mathbf{x}$, then add the resulting vectors.
+This is the **column-vector rule**: multiply each column of $A$ by the matching entry of $\mathbf{x}$, then add the resulting vectors.
 
-For example,
+The **row-vector rule** calculates each entry of $A\mathbf{x}$ by taking the dot product of a row of $A$ with $\mathbf{x}$. Both rules give the same result.
+
+### Example using the column-vector rule
 
 $$
 A =
@@ -151,17 +87,17 @@ A =
 2 & 3 & 4 \\
 1 & 5 & 3 \\
 6 & 2 & 8
-\end{bmatrix},
+\end{bmatrix}
 \qquad
 \mathbf{x} =
 \begin{bmatrix}
 x_1 \\
 x_2 \\
 x_3
-\end{bmatrix}.
+\end{bmatrix}
 $$
 
-Then
+Therefore,
 
 $$
 A\mathbf{x}
@@ -185,14 +121,12 @@ x_3
 4 \\
 3 \\
 8
-\end{bmatrix}.
+\end{bmatrix}
 $$
 
-### Method 2: Row-vector rule
+### Example using the row-vector rule
 
-The $i$th entry of $A\mathbf{x}$ is the sum of the products of corresponding entries from row $i$ of $A$ and from $\mathbf{x}$.
-
-For the example above,
+For the same matrix,
 
 $$
 A\mathbf{x}
@@ -201,16 +135,75 @@ A\mathbf{x}
 2x_1+3x_2+4x_3 \\
 x_1+5x_2+3x_3 \\
 6x_1+2x_2+8x_3
-\end{bmatrix}.
+\end{bmatrix}
 $$
 
-Both methods give the same result.
+## 3. The matrix equation and the vector equation
 
-## 5. Identity matrix
+For a matrix whose columns are $\mathbf{a}_1,\ldots,\mathbf{a}_n$, the equation $A\mathbf{x}=\mathbf{b}$ can be written as
 
-An identity matrix is a square matrix with ones on its main diagonal and zeros everywhere else.
+$$
+x_1\mathbf{a}_1+x_2\mathbf{a}_2+\cdots+x_n\mathbf{a}_n
+=
+\mathbf{b}
+$$
 
-For example,
+This is the corresponding **vector equation**.
+
+The unknown entries of $\mathbf{x}$ are the weights used to combine the columns of $A$.
+
+## 4. When does $A\mathbf{x}=\mathbf{b}$ have a solution?
+
+The equation has a solution exactly when $\mathbf{b}$ is a linear combination of the columns of $A$.
+
+In other words,
+
+$$
+\mathbf{b}
+\in
+\mathrm{Span}\{\mathbf{a}_1,\ldots,\mathbf{a}_n\}
+$$
+
+To test whether a solution exists for a particular $\mathbf{b}$, row reduce the augmented matrix
+
+$$
+\left[
+\begin{array}{c|c}
+A & \mathbf{b}
+\end{array}
+\right]
+$$
+
+If row reduction produces a row that represents $0=c$, where $c$ is nonzero, the system is inconsistent and has no solution.
+
+## 5. Theorem 4 — When the columns of a matrix span $\mathbb{R}^m$
+
+Let $A$ be an $m \times n$ matrix. The following statements are logically equivalent:
+
+1. For each $\mathbf{b}$ in $\mathbb{R}^m$, the equation $A\mathbf{x}=\mathbf{b}$ has a solution.
+2. Each $\mathbf{b}$ in $\mathbb{R}^m$ is a linear combination of the columns of $A$.
+3. The columns of $A$ span $\mathbb{R}^m$.
+4. $A$ has a pivot position in every row.
+
+The four statements are either all true or all false.
+
+**Main conclusion:**
+
+$$
+\boxed{
+\text{A has a pivot in every row}
+\iff
+\text{The columns of A span }\mathbb{R}^m
+}
+$$
+
+A pivot in every row does not necessarily mean a pivot in every column.
+
+This theorem concerns the coefficient matrix $A$. It says that if $A$ has a pivot in every row, then $A\mathbf{x}=\mathbf{b}$ is consistent for every possible right-hand-side vector $\mathbf{b}$ in $\mathbb{R}^m$.
+
+## 6. The identity matrix
+
+An identity matrix is a square matrix with ones on its main diagonal and zeros everywhere else. For example,
 
 $$
 I_3 =
@@ -218,67 +211,70 @@ I_3 =
 1 & 0 & 0 \\
 0 & 1 & 0 \\
 0 & 0 & 1
-\end{bmatrix}.
+\end{bmatrix}
 $$
 
-For every $\mathbf{x}\in\mathbb{R}^n$,
+For every vector $\mathbf{x}$ in $\mathbb{R}^n$,
 
 $$
-I_n\mathbf{x}=\mathbf{x}.
+I_n\mathbf{x}=\mathbf{x}
 $$
 
-The identity matrix leaves a vector unchanged.
+Multiplication by the identity matrix leaves a vector unchanged.
 
-## 6. Theorem 5 — Properties of the matrix-vector product
+## 7. Theorem 5 — Properties of matrix-vector multiplication
 
-If $A$ is an $m\times n$ matrix, $\mathbf{u}$ and $\mathbf{v}$ are vectors in $\mathbb{R}^n$, and $c$ is a scalar, then:
+Let $A$ be an $m \times n$ matrix, let $\mathbf{u}$ and $\mathbf{v}$ be vectors in $\mathbb{R}^n$, and let $c$ be a scalar.
 
 **Property (a):**
 
 $$
-A(\mathbf{u}+\mathbf{v})=A\mathbf{u}+A\mathbf{v}.
+A(\mathbf{u}+\mathbf{v})
+=
+A\mathbf{u}+A\mathbf{v}
 $$
 
-The matrix product distributes over vector addition.
+A matrix distributes over the sum of two vectors.
 
 **Property (b):**
 
 $$
-A(c\mathbf{u})=c(A\mathbf{u}).
+A(c\mathbf{u})
+=
+c(A\mathbf{u})
 $$
 
-A scalar can be multiplied into the vector before matrix multiplication or factored out after multiplication.
+A scalar can be multiplied into the vector before matrix multiplication, or taken outside the matrix-vector product.
 
-## 7. Numerical note
+## 8. Numerical note
 
-The textbook explains that memory layout can affect the efficiency of computing $A\mathbf{x}$:
+The section notes that computer memory layout can affect which way of computing $A\mathbf{x}$ is more efficient:
 
-- Fortran stores a matrix as a set of columns. Column-based computation is convenient.
-- C stores matrices by rows. The row-vector rule is convenient.
+- Fortran stores matrices by columns, so the column-vector rule is convenient.
+- C stores matrices by rows, so the row-vector rule is convenient.
 
-The mathematical result is the same; the difference is computational efficiency.
+The mathematical result is the same; the difference is related to computational efficiency.
 
-## 8. Quick revision table
+## 9. Quick revision table
 
-| Concept | Remember |
+| Concept | Key idea |
 |---|---|
 | Matrix equation | $A\mathbf{x}=\mathbf{b}$ |
 | Matrix-vector product | A linear combination of the columns of $A$ |
-| Solution exists | $\mathbf{b}$ is in the span of the columns of $A$ |
+| Vector equation | $x_1\mathbf{a}_1+\cdots+x_n\mathbf{a}_n=\mathbf{b}$ |
+| Solution exists | $\mathbf{b}$ belongs to the span of the columns of $A$ |
 | Theorem 4 | A pivot in every row iff the columns span $\mathbb{R}^m$ |
-| Column-vector rule | Combine columns using entries of $\mathbf{x}$ as weights |
-| Row-vector rule | Compute each output entry using a row dot product |
 | Identity matrix | $I_n\mathbf{x}=\mathbf{x}$ |
 | Theorem 5(a) | $A(\mathbf{u}+\mathbf{v})=A\mathbf{u}+A\mathbf{v}$ |
 | Theorem 5(b) | $A(c\mathbf{u})=c(A\mathbf{u})$ |
 
-## 9. Revision checklist
+## 10. Check your understanding
 
-- [ ] Explain what the matrix equation $A\mathbf{x}=\mathbf{b}$ represents.
-- [ ] Explain why a solution exists exactly when $\mathbf{b}$ is a linear combination of the columns of $A$.
-- [ ] Recall all four equivalent statements of Theorem 4.
-- [ ] Distinguish a pivot in every row of $A$ from a pivot in every row of the augmented matrix.
+- [ ] Explain what $A\mathbf{x}=\mathbf{b}$ represents.
 - [ ] Calculate $A\mathbf{x}$ using the column-vector rule.
 - [ ] Calculate $A\mathbf{x}$ using the row-vector rule.
-- [ ] Explain what an identity matrix does.
+- [ ] Explain why $A\mathbf{x}=\mathbf{b}$ is a linear-combination question.
+- [ ] State all four equivalent parts of Theorem 4.
+- [ ] Explain why a pivot in every row guarantees a solution for every $\mathbf{b}$ in $\mathbb{R}^m$.
+- [ ] Explain what the identity matrix does.
 - [ ] Apply both properties in Theorem 5.
