@@ -2,33 +2,31 @@
 
 *Linear Algebra and Its Applications, 5th Edition*
 
-The central idea of this section is that $A\mathbf{x}=\mathbf{b}$ asks whether $\mathbf{b}$ can be written as a linear combination of the columns of $A$.
-
 ## 1. The matrix equation
 
 Suppose
 
 $$
-A=
+A =
 \begin{bmatrix}
 1 & 2 \\
 3 & 4
 \end{bmatrix},
 \qquad
-\mathbf{x}=
+\mathbf{x} =
 \begin{bmatrix}
 x_1 \\
 x_2
 \end{bmatrix},
 \qquad
-\mathbf{b}=
+\mathbf{b} =
 \begin{bmatrix}
 5 \\
 11
 \end{bmatrix}.
 $$
 
-Then the matrix equation is
+Then
 
 $$
 A\mathbf{x}=\mathbf{b}.
@@ -79,25 +77,23 @@ This is the **column-vector rule**: multiply each column of $A$ by the correspon
 
 The **row-vector rule** calculates each entry of $A\mathbf{x}$ by taking the dot product of a row of $A$ with $\mathbf{x}$. Both methods give the same result.
 
-### Example: column-vector rule
+### Column-vector rule example
 
 $$
-A=
+A =
 \begin{bmatrix}
 2 & 3 & 4 \\
 1 & 5 & 3 \\
 6 & 2 & 8
 \end{bmatrix},
 \qquad
-\mathbf{x}=
+\mathbf{x} =
 \begin{bmatrix}
 x_1 \\
 x_2 \\
 x_3
 \end{bmatrix}.
 $$
-
-Therefore,
 
 $$
 A\mathbf{x}
@@ -124,9 +120,7 @@ x_3
 \end{bmatrix}.
 $$
 
-### Example: row-vector rule
-
-For the same matrix,
+### Row-vector rule example
 
 $$
 A\mathbf{x}
@@ -185,8 +179,6 @@ Let $A$ be an $m\times n$ matrix. The following four statements are logically eq
 
 For a given matrix $A$, these statements are either all true or all false.
 
-**Main conclusion:**
-
 $$
 \boxed{
 \text{$A$ has a pivot in every row}
@@ -195,14 +187,14 @@ $$
 }
 $$
 
-A pivot in every row does not necessarily mean a pivot in every column. The theorem concerns the coefficient matrix $A$ and guarantees a solution for every possible right-hand-side vector $\mathbf{b}\in\mathbb{R}^m$.
+A pivot in every row does not necessarily mean a pivot in every column. This theorem concerns the coefficient matrix $A$ and guarantees a solution for every possible $\mathbf{b}\in\mathbb{R}^m$.
 
 ## 6. The identity matrix
 
 An identity matrix is a square matrix with ones on its main diagonal and zeros everywhere else. For example,
 
 $$
-I_3=
+I_3 =
 \begin{bmatrix}
 1 & 0 & 0 \\
 0 & 1 & 0 \\
@@ -228,15 +220,13 @@ $$
 A(\mathbf{u}+\mathbf{v})=A\mathbf{u}+A\mathbf{v}.
 $$
 
-Matrix multiplication distributes over vector addition.
-
 **Property (b):**
 
 $$
 A(c\mathbf{u})=c(A\mathbf{u}).
 $$
 
-A scalar can be multiplied into the vector before matrix multiplication or factored out after multiplication.
+These properties show that matrix multiplication preserves vector addition and scalar multiplication.
 
 ## 8. Numerical note
 
