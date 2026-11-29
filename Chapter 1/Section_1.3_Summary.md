@@ -6,7 +6,7 @@
 A **vector** is an ordered list of numbers, usually written as a column.
 
 $$
-\mathbf{u}=\begin{bmatrix}3\\1\end{bmatrix}
+\mathbf{u}=\binom{3}{1}
 $$
 
 - $\mathbb{R}^2$: vectors containing two real numbers.
@@ -16,7 +16,7 @@ $$
 **Order matters.** For example,
 
 $$
-\begin{bmatrix}4\\7\end{bmatrix}\neq\begin{bmatrix}7\\4\end{bmatrix}
+\binom{4}{7}\neq\binom{7}{4}
 $$
 
 ## 2. Vector addition
@@ -24,14 +24,14 @@ $$
 Add corresponding entries of two vectors.
 
 $$
-\mathbf{u}=\begin{bmatrix}1\\2\end{bmatrix},\quad
-\mathbf{v}=\begin{bmatrix}2\\5\end{bmatrix}
+\mathbf{u}=\binom{1}{2},\quad
+\mathbf{v}=\binom{2}{5}
 $$
 
 $$
 \mathbf{u}+\mathbf{v}
-=\begin{bmatrix}1+2\\2+5\end{bmatrix}
-=\begin{bmatrix}3\\7\end{bmatrix}
+=\binom{1+2}{2+5}
+=\binom{3}{7}
 $$
 
 Geometrically, vector addition follows the **parallelogram rule**: the sum is the fourth vertex of the parallelogram formed by the two vectors and the origin.
@@ -41,10 +41,10 @@ Geometrically, vector addition follows the **parallelogram rule**: the sum is th
 A scalar is an ordinary real number that multiplies every entry of a vector.
 
 $$
-\mathbf{u}=\begin{bmatrix}3\\1\end{bmatrix},
+\mathbf{u}=\binom{3}{1},
 \qquad
-2\mathbf{u}=2\begin{bmatrix}3\\1\end{bmatrix}
-=\begin{bmatrix}6\\2\end{bmatrix}
+2\mathbf{u}=2\binom{3}{1}
+=\binom{6}{2}
 $$
 
 Geometrically:
@@ -89,20 +89,20 @@ Here, $\mathbf{v}_i$ are vectors, $c_i$ are scalar weights, and $\mathbf{y}$ is 
 Example:
 
 $$
-\mathbf{v}_1=\begin{bmatrix}1\\1\end{bmatrix},
+\mathbf{v}_1=\binom{1}{1},
 \quad
-\mathbf{v}_2=\begin{bmatrix}2\\1\end{bmatrix}
+\mathbf{v}_2=\binom{2}{1}
 $$
 
 Choose weights 3 and 2:
 
 $$
 3\mathbf{v}_1+2\mathbf{v}_2
-=3\begin{bmatrix}1\\1\end{bmatrix}
-+2\begin{bmatrix}2\\1\end{bmatrix}
-=\begin{bmatrix}3\\3\end{bmatrix}
-+\begin{bmatrix}4\\2\end{bmatrix}
-=\begin{bmatrix}7\\5\end{bmatrix}
+=3\binom{1}{1}
++2\binom{2}{1}
+=\binom{3}{3}
++\binom{4}{2}
+=\binom{7}{5}
 $$
 
 The weights can be **any real numbers, including zero**.
@@ -128,9 +128,9 @@ To solve it:
 For example,
 
 $$
-x_1\begin{bmatrix}1\\2\end{bmatrix}
-+x_2\begin{bmatrix}2\\5\end{bmatrix}
-=\begin{bmatrix}7\\4\end{bmatrix}
+x_1\binom{1}{2}
++x_2\binom{2}{5}
+=\binom{7}{4}
 $$
 
 This produces
