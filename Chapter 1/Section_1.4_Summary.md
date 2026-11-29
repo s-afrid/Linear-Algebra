@@ -7,23 +7,11 @@
 Suppose
 
 $$
-A =
-\begin{bmatrix}
-1 & 2 \\
-3 & 4
-\end{bmatrix},
+A=\begin{bmatrix}1&2\\3&4\end{bmatrix},
 \qquad
-\mathbf{x} =
-\begin{bmatrix}
-x_1 \\
-x_2
-\end{bmatrix},
+\mathbf{x}=\begin{bmatrix}x_1\\x_2\end{bmatrix},
 \qquad
-\mathbf{b} =
-\begin{bmatrix}
-5 \\
-11
-\end{bmatrix}.
+\mathbf{b}=\begin{bmatrix}5\\11\end{bmatrix}.
 $$
 
 Then
@@ -35,28 +23,19 @@ $$
 Expanding the multiplication gives
 
 $$
-\begin{bmatrix}
-1 & 2 \\
-3 & 4
-\end{bmatrix}
-\begin{bmatrix}
-x_1 \\
-x_2
-\end{bmatrix}
+\begin{bmatrix}1&2\\3&4\end{bmatrix}
+\begin{bmatrix}x_1\\x_2\end{bmatrix}
 =
-\begin{bmatrix}
-5 \\
-11
-\end{bmatrix}.
+\begin{bmatrix}5\\11\end{bmatrix}.
 $$
 
 This is equivalent to the system
 
 $$
-\begin{aligned}
-x_1+2x_2 &= 5, \\
-3x_1+4x_2 &= 11.
-\end{aligned}
+\begin{cases}
+x_1+2x_2=5,\\
+3x_1+4x_2=11.
+\end{cases}
 $$
 
 A matrix equation is another way to represent a system of linear equations.
@@ -68,9 +47,7 @@ Let $A$ be an $m\times n$ matrix and let $\mathbf{x}\in\mathbb{R}^n$. Then $A\ma
 If the columns of $A$ are $\mathbf{a}_1,\mathbf{a}_2,\ldots,\mathbf{a}_n$, then
 
 $$
-A\mathbf{x}
-=
-x_1\mathbf{a}_1+x_2\mathbf{a}_2+\cdots+x_n\mathbf{a}_n.
+A\mathbf{x}=x_1\mathbf{a}_1+x_2\mathbf{a}_2+\cdots+x_n\mathbf{a}_n.
 $$
 
 This is the **column-vector rule**: multiply each column of $A$ by the corresponding entry of $\mathbf{x}$, then add the resulting vectors.
@@ -80,56 +57,26 @@ The **row-vector rule** calculates each entry of $A\mathbf{x}$ by taking the dot
 ### Column-vector rule example
 
 $$
-A =
-\begin{bmatrix}
-2 & 3 & 4 \\
-1 & 5 & 3 \\
-6 & 2 & 8
-\end{bmatrix},
+A=\begin{bmatrix}2&3&4\\1&5&3\\6&2&8\end{bmatrix},
 \qquad
-\mathbf{x} =
-\begin{bmatrix}
-x_1 \\
-x_2 \\
-x_3
-\end{bmatrix}.
+\mathbf{x}=\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}.
 $$
+
+Therefore,
 
 $$
 A\mathbf{x}
-=
-x_1
-\begin{bmatrix}
-2 \\
-1 \\
-6
-\end{bmatrix}
-+
-x_2
-\begin{bmatrix}
-3 \\
-5 \\
-2
-\end{bmatrix}
-+
-x_3
-\begin{bmatrix}
-4 \\
-3 \\
-8
-\end{bmatrix}.
+=x_1\begin{bmatrix}2\\1\\6\end{bmatrix}
++x_2\begin{bmatrix}3\\5\\2\end{bmatrix}
++x_3\begin{bmatrix}4\\3\\8\end{bmatrix}.
 $$
 
 ### Row-vector rule example
 
+For the same matrix,
+
 $$
-A\mathbf{x}
-=
-\begin{bmatrix}
-2x_1+3x_2+4x_3 \\
-x_1+5x_2+3x_3 \\
-6x_1+2x_2+8x_3
-\end{bmatrix}.
+A\mathbf{x}=\begin{bmatrix}2x_1+3x_2+4x_3\\x_1+5x_2+3x_3\\6x_1+2x_2+8x_3\end{bmatrix}.
 $$
 
 ## 3. Matrix equation and vector equation
@@ -137,9 +84,7 @@ $$
 The matrix equation $A\mathbf{x}=\mathbf{b}$ is equivalent to the vector equation
 
 $$
-x_1\mathbf{a}_1+x_2\mathbf{a}_2+\cdots+x_n\mathbf{a}_n
-=
-\mathbf{b},
+x_1\mathbf{a}_1+x_2\mathbf{a}_2+\cdots+x_n\mathbf{a}_n=\mathbf{b},
 $$
 
 where $\mathbf{a}_1,\ldots,\mathbf{a}_n$ are the columns of $A$.
@@ -159,11 +104,7 @@ $$
 To test whether a solution exists for a particular $\mathbf{b}$, row reduce the augmented matrix
 
 $$
-\left[
-\begin{array}{c|c}
-A & \mathbf{b}
-\end{array}
-\right].
+\left[\begin{array}{c|c}A&\mathbf{b}\end{array}\right].
 $$
 
 If row reduction produces a contradictory equation $0=c$, where $c\ne0$, the system is inconsistent and has no solution.
@@ -179,12 +120,10 @@ Let $A$ be an $m\times n$ matrix. The following four statements are logically eq
 
 For a given matrix $A$, these statements are either all true or all false.
 
+**Main conclusion:**
+
 $$
-\boxed{
-\text{$A$ has a pivot in every row}
-\iff
-\text{the columns of $A$ span }\mathbb{R}^m
-}
+\boxed{\text{$A$ has a pivot in every row}\iff\text{the columns of $A$ span }\mathbb{R}^m}
 $$
 
 A pivot in every row does not necessarily mean a pivot in every column. This theorem concerns the coefficient matrix $A$ and guarantees a solution for every possible $\mathbf{b}\in\mathbb{R}^m$.
@@ -194,12 +133,7 @@ A pivot in every row does not necessarily mean a pivot in every column. This the
 An identity matrix is a square matrix with ones on its main diagonal and zeros everywhere else. For example,
 
 $$
-I_3 =
-\begin{bmatrix}
-1 & 0 & 0 \\
-0 & 1 & 0 \\
-0 & 0 & 1
-\end{bmatrix}.
+I_3=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}.
 $$
 
 For every vector $\mathbf{x}\in\mathbb{R}^n$,
